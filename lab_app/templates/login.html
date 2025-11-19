@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block title %}
+    User LogIn
+{% endblock %}
+
+{%  block content %}
+<form method="POST", action="." class="page-container">
+    <h1>User Log In</h1>
+    {% csrf_token %}
+    <div class="col-sm-1">
+    {{form | crispy }}
+    </div>
+    <br>
+    <button class="bookBtn">Log in</button>
+</form>
+    {% load static %}
+    <script src="{% static 'js/button_effects.js' %}"></script>
+{%  endblock %}
+
